@@ -127,4 +127,17 @@ select.sel{min-height:44px;width:100%;max-width:420px;background:var(--fill);bor
 <section class="pane" id="p-credits" tabindex="-1" hidden><h2>Credits</h2><p>This city rests on public data, measurements, models and code that others have made and shared. Thank you to all of them.</p><div id="cl"></div></section>
 </div></div><button id="shut" aria-label="Close the menu" tabindex="-1"></button></div>
 <div id="photo" role="toolbar" aria-label="Photo" hidden><span class="d-only">Hold the mouse and move<span class="long">, scroll to come closer</span></span><button id="cap" aria-pressed="false"><i aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="#12171c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5.5 10 12 2"/></svg></i>Name the street</button><button id="sendp">Send</button><button id="snap"><kbd class="d">Enter</kbd>Save</button><button id="leave"><kbd class="d">P</kbd>Ride on</button></div><div id="flash"></div>
-<script type="module" src="app.js"></script></body></html>
+<script>
+/* A phone that runs out of memory closes the page, and the browser inside LinkedIn or X loads it again by itself. Two marks: the page was open and in view a moment ago, and it did not say goodbye.
+   First time: come back lighter (src/phone.js). Second time: wait for a tap, never go round in circles. Test: ?again=1, ?again=2 */
+(function(){var K='zurich.open',Q=new URLSearchParams(location.search),touch=matchMedia('(pointer:coarse)').matches,n=0,b=document.body;
+function put(){try{document.visibilityState=='visible'&&localStorage.setItem(K,JSON.stringify({t:Date.now(),n:n}))}catch(e){}}
+function bye(){try{localStorage.removeItem(K)}catch(e){}}
+function go(){put();setInterval(put,3000);addEventListener('pagehide',bye);document.addEventListener('visibilitychange',function(){document.visibilityState=='visible'?put():bye()});var s=document.createElement('script');s.type='module';s.src='app.js';b.appendChild(s)}
+if(touch){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Date.now()-o.t<30000)n=o.n+1}catch(e){}n=+(Q.get('again')||n)}
+window.AGAIN=n;if(n<2)return go();
+bye();n=1;var de=(Q.get('lang')||localStorage.getItem('zurich.lang')||navigator.language||'en').toLowerCase().indexOf('de')==0,t=document.getElementById('lt'),bar=document.querySelector('#load .bar'),a=document.createElement('button');
+t.textContent=de?'Der Speicher dieses Browsers reicht nicht. In Safari oder Chrome geht es vielleicht besser.':'This browser ran out of memory. Safari or Chrome may do better.';
+a.className='word';a.style.cssText='pointer-events:auto;align-self:flex-start;margin-top:16px;min-height:44px;padding:0 18px;font-size:16px';a.textContent=de?'Nochmals versuchen':'Try again';bar.hidden=true;bar.after(a);
+a.onclick=function(){a.remove();bar.hidden=false;t.textContent=de?'Die Stadt wird aufgebaut':'Building the city';go()}})();
+</script></body></html>
